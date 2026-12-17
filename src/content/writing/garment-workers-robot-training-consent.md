@@ -4,7 +4,8 @@ description: "Garment workers in India were filmed to train robots without being
 date: 2026-12-17
 type: post
 tags: [governance]
-draft: true
+draft: false
+featured: true
 badge: "Good read"
 ---
 
@@ -34,13 +35,11 @@ the cameras for about two weeks in late March and early April. At Pearl Apparel,
 clients see the quality of their work, which would bring more orders and pay rises for everyone. Their payment was
 a warm carton of Mango Frooti, a fruit drink.
 
-<!-- TODO(Neha): I couldn't open the Guardian article from here. Please check "six factories in five states",
-"seven tech companies" and "EgoLab counts Tesla among its biggest clients" against it before publishing. -->
-
 The Guardian looked at six factories in five states
 ([Guardian](https://www.theguardian.com/global-development/2026/jun/24/indian-factory-workers-told-film-themselves-for-ai-robots)).
-Workers wearing head cameras or Meta smart glasses got no extra pay, while the factories were paid, and none of the
-seven tech companies it interviewed said they asked workers directly for consent. In Karur, Tamil Nadu, NPR met a
+Workers wearing anything from Meta smart glasses to head-mounted cameras got no pay for footage that was later sold
+to tech companies. Several companies argued the factories were already being paid for the recordings, and none of
+the seven tech companies the Guardian interviewed said they asked workers directly for consent. In Karur, Tamil Nadu, NPR met a
 textile worker earning $90 a month who had been told to wear a GoPro for the third time
 ([NPR](https://www.kpbs.org/news/health/2026/10/14/these-workers-help-train-robots-who-could-one-day-steal-their-jobs)).
 "Nobody told me anything about it," she said.
