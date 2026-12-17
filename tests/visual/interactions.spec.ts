@@ -376,10 +376,10 @@ test("home Writing section shows the featured posts", async ({ page }) => {
     .evaluateAll((as) => as.map((a) => a.getAttribute("href")));
   // Featured posts come first, newest first (see `featured` in docs/CONTENT.md).
   expect(hrefs).toEqual([
+    "/writing/garment-workers-robot-training-consent/",
     "/writing/planted-agent-voting-vs-discussion/",
     "/writing/rule-of-two-healthcare-rag/",
     "/writing/rag-evals-unanswerable-questions/",
-    "/writing/clinical-data-validation-ai-evals/",
   ]);
   // A post's `badge` shows as a label after its title (see docs/CONTENT.md).
   await expect(
@@ -393,7 +393,7 @@ test("home Writing section shows the featured posts", async ({ page }) => {
       "section:has(#writing) a[href^='/writing/']:not(.all-writing) .tile path",
     )
     .evaluateAll((ps) => ps.map((p) => p.getAttribute("d")));
-  expect(paths).toEqual([icons.file, icons.shield, icons.flask, icons.flask]);
+  expect(paths).toEqual([icons.file, icons.file, icons.shield, icons.flask]);
 });
 
 test("posts show a reading-progress bar that fills as you scroll", async ({
