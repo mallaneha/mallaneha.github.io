@@ -138,6 +138,16 @@ const { Content } = await render(entry);
     line-height: var(--leading-tight);
     color: var(--color-muted);
   }
+  /* <mark> in a post wears the home page tagline's green marker (src/pages/index.astro). */
+  .prose :global(mark:not(.xp *)) {
+    padding: 0 0.15em;
+    margin: 0 -0.15em;
+    border-radius: var(--radius);
+    background: var(--color-highlight);
+    color: var(--color-text);
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
   .back {
     margin-top: var(--space-12);
   }

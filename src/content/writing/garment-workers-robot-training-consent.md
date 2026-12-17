@@ -15,7 +15,7 @@ At one factory, HR told the workers the cameras were there so clients could chec
 
 <figure class="photo"><img src="/images/writing/garment-workers-head-cameras-1200.webp" srcset="/images/writing/garment-workers-head-cameras-800.webp 800w, /images/writing/garment-workers-head-cameras-1200.webp 1200w" sizes="(max-width: 36rem) 100vw, 34rem" width="1200" height="630" loading="lazy" decoding="async" alt="Three garment workers at their sewing machines, each wearing a white headband with a small camera over the forehead. A close-up of the headband camera sits in the middle of the collage."><figcaption>Workers at a garment factory wearing head-mounted cameras. Image: <a href="https://scroll.in/article/1092960/how-big-tech-is-harnessing-the-data-of-indian-factory-workers-to-train-robots">Scroll</a>.</figcaption></figure>
 
-I wrote my capstone for Cyber Law and Ethics at CMU on this case. My first thought was, isn't this illegal in
+<mark>I wrote my capstone for Cyber Law and Ethics at CMU on this case.</mark> My first thought was, isn't this illegal in
 India? Right now, mostly not. This post covers how the footage is used, what Indian law covers and where it stops,
 how US law compares, and what I'd change.
 
