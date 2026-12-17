@@ -13,10 +13,11 @@ that companies are building to do the same sewing, folding and packaging
 ([Scroll](https://scroll.in/article/1092960/how-big-tech-is-harnessing-the-data-of-indian-factory-workers-to-train-robots)).
 At one factory, HR told the workers the cameras were there so clients could check the quality of their work.
 
+<figure class="photo"><img src="/images/writing/garment-workers-head-cameras-1200.webp" srcset="/images/writing/garment-workers-head-cameras-800.webp 800w, /images/writing/garment-workers-head-cameras-1200.webp 1200w" sizes="(max-width: 36rem) 100vw, 34rem" width="1200" height="630" loading="lazy" decoding="async" alt="Three garment workers at their sewing machines, each wearing a white headband with a small camera over the forehead. A close-up of the headband camera sits in the middle of the collage."><figcaption>Workers at a garment factory wearing head-mounted cameras. Image: <a href="https://scroll.in/article/1092960/how-big-tech-is-harnessing-the-data-of-indian-factory-workers-to-train-robots">Scroll</a>.</figcaption></figure>
+
 I wrote my capstone for Cyber Law and Ethics at CMU on this case. My first thought was, isn't this illegal in
 India? Right now, mostly not. This post covers how the footage is used, what Indian law covers and where it stops,
-how US law compares, and what I'd change. Everything about the factories comes from published reporting, linked
-as I go.
+how US law compares, and what I'd change.
 
 ## What happened in the factories
 
@@ -26,12 +27,14 @@ was recorded against a worker's factory ID. Most of the workers were migrants fr
 them Muslim, Dalit or from other backward classes, working 12-hour shifts. They told Scroll that nobody asked for
 their consent, verbally or in writing.
 
-Reporters also spoke to 20 workers at Pearl Global, which has more than 30,000 workers and supplies brands like
-Zara, Gap and Primark, and at a smaller company, Pearl Apparel
-([The Wire](https://m.thewire.in/article/labour/told-to-train-ai-models-indian-workers-fought-back)). They wore
+openDemocracy spoke to 20 workers at Pearl Global, which has more than 30,000 workers and supplies brands like
+Zara, Gap and Primark, and at a smaller company, Pearl Apparel ([openDemocracy](https://www.opendemocracy.net/india-factory-workers-train-ai-head-camera-resistance-robot-replacements/)). They wore
 the cameras for about two weeks in late March and early April. At Pearl Apparel, HR said the cameras would let
 clients see the quality of their work, which would bring more orders and pay rises for everyone. Their payment was
-a carton of Mango Frooti, a fruit drink.
+a warm carton of Mango Frooti, a fruit drink.
+
+<!-- TODO(Neha): I couldn't open the Guardian article from here. Please check "six factories in five states",
+"seven tech companies" and "EgoLab counts Tesla among its biggest clients" against it before publishing. -->
 
 The Guardian looked at six factories in five states
 ([Guardian](https://www.theguardian.com/global-development/2026/jun/24/indian-factory-workers-told-film-themselves-for-ai-robots)).
@@ -43,13 +46,13 @@ textile worker earning $90 a month who had been told to wear a GoPro for the thi
 
 The cameras at Pearl Global belonged to Egolab.AI, a startup founded in January 2026 and bought in March by Build
 Artificial Intelligence Inc. (Build AI), a Delaware company that calls its work the largest egocentric data
-collection effort in history. Egolab's documents name Tesla, Boston Dynamics and Figure AI as target customers.
-Scroll couldn't confirm that any of them bought the data, and the Guardian reported that EgoLab counts Tesla among
-its biggest clients. Egolab also gave the factories free "efficiency reports" from the same footage, tracking
+collection effort in history. Scroll found that Egolab's documents name Tesla, Boston
+Dynamics and Figure AI as target customers, and the Guardian reported that Egolab counts Tesla among its biggest
+clients. Egolab also gave the factories free "efficiency reports" from the same footage, tracking
 idle time and socialising. So the factory got free surveillance, the startup got its data, and the workers got a
 drink.
 
-The plans are large. Egolab's documents talk about 100 million factory workers and 100 million hours of footage,
+The plans are large. According to Scroll, Egolab's documents talk about 100 million factory workers and 100 million hours of footage,
 and Build AI's public Egocentric-100K dataset already has 100,405 hours of head-mounted video
 ([Hugging Face](https://huggingface.co/datasets/builddotai/Egocentric-100K)).
 
@@ -68,20 +71,23 @@ visual situation. In Georgia Tech's EgoMimic paper, one extra hour of human hand
 extra hour of robot data ([Kareer et al., 2024](https://arxiv.org/abs/2410.24221)).
 
 The same footage that teaches a robot to sew can also measure how long a worker was idle and who they talked to.
-Workers at Pearl Global said the devices got hot and gave them headaches, had to come off before they used the
-toilet, and could pick up conversations. Egolab said voices were muted. Workers said audio was recorded.
+A Pearl Global worker told Scroll the device had to come off before going to the toilet, and that "it could listen
+to our conversation." Several workers said the headsets heated up and gave them headaches. Egolab's documents say
+it blurs faces and mutes voices, but when workers at Pearl Apparel pulled out the memory cards, they found the
+footage had recorded their voices (openDemocracy).
 
 ## Isn't this illegal in India?
 
-India's Digital Personal Data Protection Act, 2023 (DPDP Act) is clear on paper. Section 6 says consent must be
-"free, specific, informed, unconditional and unambiguous," and Section 5 requires a notice that explains the
-purpose ([DPDP Act](https://www.dpdpa.com/dpdpa2023/chapter-1/section3.html)). Telling workers the cameras were for
+India's Digital Personal Data Protection Act, 2023 (DPDP Act) is clear on paper. [Section 6](https://www.dpdpa.com/dpdpa2023/chapter-2/section6.html) says consent
+must be "free, specific, informed, unconditional and unambiguous," and
+[Section 5](https://www.dpdpa.com/dpdpa2023/chapter-2/section5.html) requires a notice that explains the purpose. Telling workers the cameras were for
 client quality checks would make their consent invalid.
 
 The timing is the problem. The DPDP Rules were notified in November 2025, and the consent and notice duties start
 on 13 May 2027
 ([Mondaq](https://www.mondaq.com/india/privacy-protection/1707558/digital-personal-data-protection-rules-2025-highlights)).
-In early 2026 they didn't apply yet. The lawyer Shruti Narayan called it collecting data in a regulatory vacuum.
+In early 2026 they didn't apply yet. The technology lawyer Shruti Narayan told openDemocracy that companies are collecting data in a regulatory
+vacuum.
 
 Until then, the IT (SPDI) Rules, 2011 still apply. They require written consent for sensitive data, and their
 definition of biometrics even includes hand measurements, but only for authentication. Video of hands sewing,
@@ -89,16 +95,18 @@ recorded to train robots, isn't authentication, so it most likely falls outside 
 
 ### Four gaps that stay open after 2027
 
-1. Section 7(i) lets an employer process data without consent "for the purposes of employment." A factory could
+1. [Section 7(i)](https://www.dpdpa.com/dpdpa2023/chapter-2/section7.html) lets an employer process data without consent "for the purposes of employment." A factory could
    call productivity cameras an employment purpose. In my view, training a third party's robots isn't a purpose of
    the worker's employment, and the company collecting the data isn't the employer, so it should need real
    consent.
-2. Once faces are blurred, the Act may not apply at all. Astha Kapoor of the Aapti Institute has argued that
-   egocentric data falls outside India's personal data law.
-3. Processing outside India is covered only when it's connected to offering goods or services to people in India.
+2. Once faces are blurred, the Act may not apply at all. Astha Kapoor of the Aapti Institute told Scroll that this
+   kind of data is "outside the remit of personal data and quite ungoverned at the moment, even by India's data
+   protection law."
+3. [Processing outside India](https://www.dpdpa.com/dpdpa2023/chapter-1/section3.html) is covered only when it's connected to offering goods or services to people in India.
    A foreign company selling the footage to robotics labs offers nothing to the workers, so once the data leaves
    India, the Act stops following it.
-4. Penalties can reach Rs 250 crore, but they go to the government. The workers get no compensation.
+4. Penalties can reach Rs 250 crore, but they
+   [go to the government](https://www.dpdpa.com/dpdpa2023/chapter-8/section34.html). The workers get no compensation.
 
 There's some movement. On 12 November 2026, MeitY Secretary S. Krishnan held a consultation with the home-service
 platforms Pronto, Snabbit and Urban Company, after one platform gave domestic workers head cameras
@@ -111,12 +119,13 @@ footage was going to developers overseas. No rules have come out of it yet.
 The US has no single federal privacy law, but some states go much further than India does today. Illinois's
 Biometric Information Privacy Act covers a "scan of hand or face geometry," requires a written release before
 collection, and lets individuals sue directly
-([BIPA](https://law.justia.com/codes/illinois/2022/chapter-740/act-740-ilcs-14/)). In California, the CCPA's
-employee exemption expired on 1 January 2023, so workers have the right to notice, to know what's collected and to
-ask for deletion
+([740 ILCS 14](https://www.ilga.gov/Legislation/ILCS/Articles?ActID=3004&ChapterID=57)). In California, the CCPA's
+employee exemption expired on 1 January 2023, so employees there have the same rights as other consumers under
+the CCPA, including the right to be told how their personal information is processed and some control over it
 ([Holland & Knight](https://hklaw.com/en/insights/publications/2022/12/california-employee-data-exemption-expires-on-january-1)).
-Under Section 5 of the FTC Act, the FTC made Everalbum, which misled users about facial recognition, delete the
-models it had built from the photos along with the photos themselves
+The FTC alleged that Everalbum misled users of its photo app about facial recognition, and its settlement required
+the company to delete the models and algorithms it had built from users' photos and videos, along with the photos
+of users who had deactivated their accounts
 ([FTC](https://www.ftc.gov/news-events/press-releases/2021/05/ftc-finalizes-settlement-photo-app-developer-related-misuse)).
 
 ## Why collect in India
@@ -126,20 +135,21 @@ about Rs 400 for a whole shift, and packaged data resells for up to $50 an hour 
 enforcement: consent rules start only in 2027, there's no BIPA-style right to sue, and permission comes from the
 factory owner instead of the worker.
 
-Tesla collects similar data in its own US labs, with workers hired for that job who have to produce at least four
-hours of usable footage per shift
-([Fortune](https://fortune.com/2026/11/25/physical-ai-robot-training-video-privacy-anonymization-pimloc-simon-randall/)).
+Tesla collects similar first-person footage in the US with workers hired as data collectors. Each is expected to
+gather at least four hours of usable video per shift, five current and former workers told
+[Business Insider](https://www.businessinsider.com/tesla-optimus-humanoid-robot-training-elon-musk-2025-11).
 In the US, recording is a paid job. In India, it's added on top of an existing job, with no extra income.
 
 ## Could the workers consent?
 
 Informed consent needs two things: the person knows what they're agreeing to, and they're free to say no. Both
 were missing here. Pearl Apparel workers were given a false purpose, and at Pearl Global a supervisor only called
-it "training." The factory agreed on their behalf and enforced it. Workers who later learned the footage was for AI
-said they would have refused.
+it "training." The factory agreed on their behalf and enforced it. When Sonu Kumar, a Pearl Global tailor, heard the footage
+might be used to train AI, he said: "If I knew it was for training a robot, I would prefer not to wear
+it."
 
-HR used the workers' hope for a pay rise to get the footage. Even with an honest form, a tailor earning $150 to
-$200 a month isn't really free to refuse HR.
+HR used the workers' hope for a pay rise to get the footage. Kumar earned Rs 15,108 a month for most of the past
+two years (openDemocracy). Even with an honest form, someone on that wage isn't really free to refuse HR.
 
 ## Should workers train their replacements?
 
