@@ -5,6 +5,7 @@ date: 2026-12-17
 type: post
 tags: [governance]
 draft: true
+badge: "Good read"
 ---
 
 In early 2026, videos of garment workers in India went viral. They showed rows of tailors sewing with a white band

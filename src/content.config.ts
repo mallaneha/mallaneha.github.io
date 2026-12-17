@@ -20,6 +20,8 @@ const writing = defineCollection({
       draft: z.boolean().default(true),
       // Featured posts fill the home page's Writing section first; the newest posts fill any space left.
       featured: z.boolean().default(false),
+      // Optional short label shown next to the title in the home page's Writing rows, e.g. "Good read".
+      badge: z.string().max(16).optional(),
       // Optional series: posts with the same `series` are listed together, in `part` order.
       series: z.string().regex(slug).optional(),
       part: z.number().int().positive().optional(),

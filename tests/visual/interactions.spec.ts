@@ -376,18 +376,24 @@ test("home Writing section shows the featured posts", async ({ page }) => {
     .evaluateAll((as) => as.map((a) => a.getAttribute("href")));
   // Featured posts come first, newest first (see `featured` in docs/CONTENT.md).
   expect(hrefs).toEqual([
+    "/writing/planted-agent-voting-vs-discussion/",
     "/writing/rule-of-two-healthcare-rag/",
     "/writing/rag-evals-unanswerable-questions/",
     "/writing/clinical-data-validation-ai-evals/",
-    "/writing/measuring-rag-poisoning-defense/",
   ]);
+  // A post's `badge` shows as a label after its title (see docs/CONTENT.md).
+  await expect(
+    page.locator(
+      "section:has(#writing) a[href='/writing/planted-agent-voting-vs-discussion/'] .badge",
+    ),
+  ).toHaveText("Good read");
   // Each row's tile shows its topic icon (series, else first tag; see writingIcons in src/lib/content.ts).
   const paths = await page
     .locator(
       "section:has(#writing) a[href^='/writing/']:not(.all-writing) .tile path",
     )
     .evaluateAll((ps) => ps.map((p) => p.getAttribute("d")));
-  expect(paths).toEqual([icons.shield, icons.flask, icons.flask, icons.shield]);
+  expect(paths).toEqual([icons.file, icons.shield, icons.flask, icons.flask]);
 });
 
 test("posts show a reading-progress bar that fills as you scroll", async ({

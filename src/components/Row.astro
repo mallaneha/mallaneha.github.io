@@ -13,6 +13,7 @@ interface Props {
   logoAltSize?: number; // px of logoAlt inside the tile, default 24
   logoAltFull?: boolean; // logoAlt is a filled square: it covers the whole tile
   name: string;
+  badge?: string; // short label after the name, on the green marker (e.g. "Good read")
   desc?: string;
   meta?: string;
   href?: string;
@@ -32,6 +33,7 @@ const {
   logoAltSize = 24,
   logoAltFull = false,
   name,
+  badge,
   desc,
   meta,
   href,
@@ -97,7 +99,10 @@ if (drawer) {
       </span>
     )}
     <span class="text">
-      <span class="name">{name}</span>
+      <span class="name">
+        {name}
+        {badge && <span class="badge">{badge}</span>}
+      </span>
       {desc && <span class="desc">{desc}</span>}
     </span>
     {meta && <span class="meta">{meta}</span>}
@@ -223,6 +228,20 @@ if (drawer) {
   .name {
     font-weight: var(--weight-medium);
     overflow-wrap: anywhere; /* long values (an email address) in a narrow column */
+  }
+  /* A short label after the name, on the same green marker as the home tagline. */
+  .badge {
+    display: inline-block;
+    margin-left: var(--space-2);
+    padding: 0 var(--space-1);
+    border-radius: var(--radius);
+    background: var(--color-highlight);
+    color: var(--color-text);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-medium);
+    line-height: 1.125rem;
+    white-space: nowrap;
+    vertical-align: 1px;
   }
   .desc {
     color: var(--color-muted);

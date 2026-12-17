@@ -185,6 +185,7 @@ const educationDrawers = await Promise.all(
             <Row
               icon={writingIcon(w)}
               name={w.data.draft ? `[draft] ${w.data.title}` : w.data.title}
+              badge={w.data.badge}
               desc={formatDate(w.data.date)}
               href={`/writing/${w.id}/`}
             />
