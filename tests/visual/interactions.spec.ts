@@ -396,6 +396,26 @@ test("home Writing section shows the featured posts", async ({ page }) => {
   expect(paths).toEqual([icons.file, icons.file, icons.shield, icons.flask]);
 });
 
+test("home Projects scroll sideways, newest project first", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const list = page.locator("section:has(#projects) ul");
+  // Featured projects in `order` (see docs/CONTENT.md); the newest has the lowest order, so it sits leftmost.
+  await expect(list.locator(".name").first()).toHaveText(
+    "Adversarial Multi-Agent Deliberation",
+  );
+  // The rows scroll inside their own line; the page itself never scrolls sideways.
+  const [client, scroll] = await list.evaluate((ul) => [
+    ul.clientWidth,
+    ul.scrollWidth,
+  ]);
+  expect(scroll).toBeGreaterThan(client);
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(page.viewportSize()!.width);
+});
+
 test("posts show a reading-progress bar that fills as you scroll", async ({
   page,
 }) => {

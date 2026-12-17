@@ -161,7 +161,7 @@ const educationDrawers = await Promise.all(
   </SectionColumns>
 
   <Section id="projects" title="Projects">
-    <RowList columns={3}>
+    <RowList scroll>
       {featuredDrawers.map(({ entry, id }) => (
         <Row
           name={entry.data.title}

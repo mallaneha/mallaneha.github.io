@@ -1,13 +1,17 @@
 ---
 // A list of Rows. `columns={2}` puts them side by side (short rows such as profile links);
 // `columns={3}` fits three in one line from tablet width up and stacks them on phones.
+// `scroll` lays the rows out in one line that scrolls sideways, with the next row peeking in at the edge.
 interface Props {
   columns?: 1 | 2 | 3;
+  scroll?: boolean;
 }
-const { columns = 1 } = Astro.props;
+const { columns = 1, scroll = false } = Astro.props;
 ---
 
-<ul class:list={{ cols: columns === 2, cols3: columns === 3 }}>
+<ul
+  class:list={{ cols: columns === 2, cols3: columns === 3 && !scroll, scroll }}
+>
   <slot />
 </ul>
 
@@ -30,6 +34,38 @@ const { columns = 1 } = Astro.props;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: var(--space-1) var(--space-6);
+    }
+  }
+  /* One line of rows that scrolls sideways and snaps to each row. Rows bleed var(--space-3) past each
+     side for their hover background, so the scroller is padded by that much (and pulled back out by the
+     same amount) to keep the bleed unclipped and the text on the column edge. A row is 75% of the column
+     on phones and 42% from tablet width up, so the next one always peeks in. */
+  .scroll {
+    flex-direction: row;
+    gap: var(--space-6);
+    margin: 0 calc(-1 * var(--space-3));
+    padding: 0 var(--space-3) var(--space-2);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 var(--space-3);
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-subtle) transparent;
+    /* A short fade over the right padding, so the row cut off at the edge reads as "more this way". */
+    mask-image: linear-gradient(
+      to right,
+      black calc(100% - var(--space-6)),
+      transparent
+    );
+  }
+  .scroll > :global(li) {
+    flex: 0 0 75%;
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+  @media (min-width: 36rem) {
+    .scroll > :global(li) {
+      flex-basis: 42%;
     }
   }
   ul + ul {
