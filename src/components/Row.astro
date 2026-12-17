@@ -13,7 +13,7 @@ interface Props {
   logoAltSize?: number; // px of logoAlt inside the tile, default 24
   logoAltFull?: boolean; // logoAlt is a filled square: it covers the whole tile
   name: string;
-  badge?: string; // short label after the name, on the green marker (e.g. "Good read")
+  badge?: string; // short label after the muted line, on the green marker (e.g. "Good read")
   desc?: string;
   meta?: string;
   href?: string;
@@ -99,11 +99,13 @@ if (drawer) {
       </span>
     )}
     <span class="text">
-      <span class="name">
-        {name}
-        {badge && <span class="badge">{badge}</span>}
-      </span>
-      {desc && <span class="desc">{desc}</span>}
+      <span class="name">{name}</span>
+      {(desc || badge) && (
+        <span class="desc">
+          {desc}
+          {badge && <span class="badge">{badge}</span>}
+        </span>
+      )}
     </span>
     {meta && <span class="meta">{meta}</span>}
     {openIcon ? (
@@ -229,7 +231,7 @@ if (drawer) {
     font-weight: var(--weight-medium);
     overflow-wrap: anywhere; /* long values (an email address) in a narrow column */
   }
-  /* A short label after the name, on the same green marker as the home tagline. */
+  /* A short label after the muted line (a post's date), on the same green marker as the home tagline. */
   .badge {
     display: inline-block;
     margin-left: var(--space-2);
