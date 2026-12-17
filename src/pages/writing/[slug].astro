@@ -119,6 +119,25 @@ const { Content } = await render(entry);
   .prose :global(td[align="center"]:not(.xp *)) {
     text-align: center;
   }
+  /* Photos in posts (<figure class="photo"> in the Markdown): full text width, the tile radius and hairline border
+     the rows use, and a muted credit line under it. Photos are converted to grayscale to sit with the palette. */
+  .prose :global(figure.photo) {
+    margin: var(--space-8) 0;
+  }
+  .prose :global(figure.photo img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-tile);
+    background: var(--color-surface);
+  }
+  .prose :global(figure.photo figcaption) {
+    margin-top: var(--space-2);
+    font-size: var(--text-sm);
+    line-height: var(--leading-tight);
+    color: var(--color-muted);
+  }
   .back {
     margin-top: var(--space-12);
   }
