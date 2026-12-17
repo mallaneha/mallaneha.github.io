@@ -17,6 +17,7 @@ Node version is pinned in `.nvmrc` (Astro needs ≥ 22.23.4). Run `nvm use` firs
 - `npm run check`: type-check + Prettier check + build + internal link check + phone-number scan of `public/` +
   placeholder check (published content can't contain `[PERSONAL EXAMPLE: …]`, `[GAP: …]` or `TODO(Neha)`). **Run before saying a task is done.**
 - `npm run format`: Prettier
+- `npm run og`: regenerate the link-preview cards of published posts into `public/og/` (Playwright, no server)
 - `node scripts/check-links.mjs dist --external`: also check external URLs (slow, needs network)
 - `npm run test:visual`: Playwright smoke, interaction and explainer-widget tests (own server on port 4329) of every page
   at 375/768/1280/1920 px, light and dark. Fails on sideways scroll, JS errors or ≠ 1 `<h1>`. Screenshots: `test-results/shots/`
@@ -28,6 +29,9 @@ Node version is pinned in `.nvmrc` (Astro needs ≥ 22.23.4). Run `nvm use` firs
 - Skills section (text tabs after Projects, one per topic, `src/components/Skills.astro` + `src/scripts/skills.ts`; also in `/llms.txt`): `src/data/skills.ts`
 - Writing (posts and short notes): `src/content/writing/<slug>.md` → `/writing/<slug>/`.
   Example: `src/content/writing/cutting-hallucinations-research-agent.md`
+  Each published post has its own link-preview card, `public/og/<slug>.png` (title, tags, date). After publishing or
+  retitling a post, run `npm run og` (or `npm run og -- <slug>`) and commit the PNG. A post without one falls back
+  to `public/og.png`.
 - Projects: `src/content/projects/<slug>.md`. `featured: true` → Featured row + drawer; `status: building` → Building row.
   The Markdown body is the drawer's case study. Example: `vector-guard.md`
 - Experience: `src/content/experience/<slug>.md`, body is the drawer's case study. Example: `autonomize-ai.md`

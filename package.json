@@ -17,7 +17,8 @@
     "format": "prettier --write .",
     "test:visual": "playwright test",
     "test:visual:live": "BASE_URL=https://nehamalla.com playwright test",
-    "placeholders": "node scripts/check-placeholders.mjs"
+    "placeholders": "node scripts/check-placeholders.mjs",
+    "og": "node scripts/og-images.mjs"
   },
   "dependencies": {
     "astro": "^7.4.13"
