@@ -11,17 +11,18 @@ draft: true
 (check the spelling and how many of you there were). The intro says I built the pipeline, from the AIML resume;
 change it if that's not how you'd describe your part. -->
 
-When three LLM agents have to agree on one answer, does it matter how they decide? That was the question my
-team took on for the group project in my AI Governance course at CMU. We compared one agent answering alone,
-three agents voting without talking, and three agents discussing before they vote. Then we secretly told one of
-the three to push a wrong answer, and ran it all again. I built the Python pipeline that ran the experiments on
-Vertex AI.
+For the final project in AI Governance at CMU, my team tested whether it matters how three LLM agents reach one
+answer. We compared one agent answering alone, three agents voting without talking, and three agents discussing
+before they vote. Then we secretly told one of the three to push a wrong answer, and ran it all again. I built the
+Python pipeline that ran the experiments on Vertex AI.
 
-I expected discussion to be the risky setup once a manipulative agent was in the group. By the measure we
-planned to look at, group accuracy, it was the opposite: discussion helped. The same discussions also made honest
-agents more than twice as likely to give up a right answer. This post covers both results, how we set up the
-comparison so we could see them, and the questions where the answer key turned out to be the problem. It doesn't
-cover the code.
+<mark>We placed first overall in the final project for 14-691, AI Governance: Ethics, Safety, and Alignment, taught
+by Professor [Lake Dai](https://www.cmu.edu/iii/people/faculty-staff/dai.html).</mark>
+
+I expected discussion to be the risky setup once a manipulative agent was in the group. Group accuracy went up with
+discussion anyway, from 50 to 65 correct decisions out of 90. The same discussions also made honest agents more
+than twice as likely to give up a right answer. This post covers both results, how we set up the comparison so we
+could see them, and the questions where the answer key turned out to be the problem. It doesn't cover the code.
 
 ## Why this question
 
