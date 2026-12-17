@@ -103,6 +103,7 @@ if (drawer) {
       {(desc || badge) && (
         <span class="desc">
           {desc}
+          {desc && badge && " "}
           {badge && <span class="badge">{badge}</span>}
         </span>
       )}
@@ -234,7 +235,7 @@ if (drawer) {
   /* A short label after the muted line (a post's date), on the same green marker as the home tagline. */
   .badge {
     display: inline-block;
-    margin-left: var(--space-2);
+    margin-left: var(--space-1); /* plus the space before it */
     padding: 0 var(--space-1);
     border-radius: var(--radius);
     background: var(--color-highlight);
