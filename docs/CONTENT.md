@@ -14,6 +14,7 @@ type: post # post (full article) or note (3–5 sentence finding)
 tags: [evals, rag] # optional, lowercase-kebab, reuse existing tags first
 draft: true # new writing starts as a draft; drafts only show in `npm run dev`
 featured: true # optional; featured posts fill the home page's Writing section (3 rows) before the newest others
+badge: "Good read" # optional, ≤ 16 chars; a small green label next to the title in the home page's Writing rows
 series: llms-by-hand # optional; posts in a series are listed together, in part order
 part: 1 # required with series, never without it
 ---

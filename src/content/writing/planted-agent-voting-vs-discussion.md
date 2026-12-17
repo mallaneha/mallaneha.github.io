@@ -4,12 +4,10 @@ description: "We gave three Gemini agents 30 hard MMLU questions, planted one th
 date: 2026-12-17
 type: post
 tags: [agents, governance, evals]
-draft: true
+draft: false
+featured: true
+badge: "Good read"
 ---
-
-<!-- TODO(Neha): name your teammates here? The report lists Achintya Gahalaut, Serena Gomez and Julian Heyman
-(check the spelling and how many of you there were). The intro says I built the pipeline, from the AIML resume;
-change it if that's not how you'd describe your part. -->
 
 For the final project in AI Governance at CMU, my team tested whether it matters how three LLM agents reach one
 answer. We compared one agent answering alone, three agents voting without talking, and three agents discussing
